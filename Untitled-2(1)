@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIU S.L | Rehabilitació Veterinària</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f5d6ff;
+      color: #2b1238;
+    }
+
+    header {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f1c4ff, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 8%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+    }
+
+    nav h2 {
+      color: #7a149f;
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #4b1c63;
+      font-weight: 600;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+    }
+
+    .hero h1 {
+      font-size: 82px;
+      color: #7a149f;
+      line-height: 0.95;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      line-height: 1.5;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #7a149f;
+      color: white;
+      padding: 16px 30px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(122,20,159,0.3);
+    }
+
+    .hero-card {
+      background: white;
+      border-radius: 35px;
+      padding: 30px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+      transform: rotate(2deg);
+    }
+
+    .hero-card img {
+      width: 100%;
+      border-radius: 25px;
+    }
+
+    .paw {
+      position: absolute;
+      font-size: 130px;
+      opacity: 0.12;
+      color: #7a149f;
+    }
+
+    .paw.one { bottom: 60px; left: 8%; }
+    .paw.two { top: 120px; right: 10%; }
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-white {
+      background: white;
+    }
+
+    .title {
+      font-size: 52px;
+      color: #7a149f;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      max-width: 760px;
+      line-height: 1.6;
+      margin-bottom: 50px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #f5d6ff;
+      border-radius: 28px;
+      padding: 35px 25px;
+      min-height: 230px;
+      box-shadow: 0 15px 35px rgba(122,20,159,0.12);
+    }
+
+    .card h3 {
+      color: #7a149f;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    .big-text {
+      background: #d99bef;
+      color: white;
+      text-align: center;
+      padding: 120px 12%;
+    }
+
+    .big-text h2 {
+      font-size: 48px;
+      max-width: 900px;
+      margin: auto;
+      line-height: 1.25;
+    }
+
+    .location {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .location-box {
+      background: #f5d6ff;
+      padding: 40px;
+      border-radius: 35px;
+    }
+
+    .location-box h3 {
+      font-size: 34px;
+      color: #7a149f;
+      margin-bottom: 20px;
+    }
+
+    .location-box ul {
+      list-style: none;
+    }
+
+    .location-box li {
+      margin-bottom: 18px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .map {
+      background: white;
+      border-radius: 35px;
+      padding: 25px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      border-radius: 25px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .service {
+      background: white;
+      border-radius: 30px;
+      padding: 35px;
+      border: 3px solid #e5b5f4;
+    }
+
+    .service span {
+      font-size: 44px;
+    }
+
+    .service h3 {
+      color: #7a149f;
+      margin: 18px 0 12px;
+      font-size: 24px;
+    }
+
+    .contact {
+      background: #7a149f;
+      color: white;
+      text-align: center;
+      border-radius: 50px 50px 0 0;
+    }
+
+    .contact h2 {
+      font-size: 54px;
+      margin-bottom: 20px;
+    }
+
+    .contact p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .contact .btn {
+      background: white;
+      color: #7a149f;
+    }
+
+    footer {
+      background: #4b1c63;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .location {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 58px;
+      }
+
+      .cards,
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav a {
+        margin: 0 8px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h2>NIU S.L</h2>
+    <div>
+      <a href="#idea">Idea</a>
+      <a href="#serveis">Serveis</a>
+      <a href="#ubicacio">Ubicació</a>
+      <a href="#contacte">Contacte</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="paw one">🐾</div>
+    <div class="paw two">🐾</div>
+
+    <div class="hero">
+      <div>
+        <h1>NIU S.L</h1>
+        <p>
+          Centre de rehabilitació veterinària híbrid i digitalitzat,
+          pensat per oferir atenció presencial, domiciliària i seguiment online.
+        </p>
+        <a href="#idea" class="btn">Descobreix el projecte</a>
+      </div>
+
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=900&q=80" alt="Clínica veterinària">
+      </div>
+    </div>
+  </header>
+
+  <section id="idea" class="section-white">
+    <h2 class="title">La idea innovadora</h2>
+    <p class="subtitle">
+      NIU S.L neix com una proposta moderna per millorar la rehabilitació animal,
+      combinant tractaments físics amb eines digitals de seguiment continu.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Model híbrid</h3>
+        <p>Atenció presencial, domiciliària i digital adaptada a cada cas.</p>
+      </div>
+
+      <div class="card">
+        <h3>Telerehabilitació</h3>
+        <p>Seguiment continu dels exercicis i evolució de l’animal.</p>
+      </div>
+
+      <div class="card">
+        <h3>Accessibilitat</h3>
+        <p>Servei més còmode i econòmic per a famílies amb mascotes.</p>
+      </div>
+
+      <div class="card">
+        <h3>Personalització</h3>
+        <p>Plans de rehabilitació adaptats segons diagnòstic i evolució.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="big-text">
+    <h2>
+      Una plataforma de rehabilitació híbrida que integra atenció presencial,
+      domiciliària i digital amb seguiment continu, accessible i personalitzat.
+    </h2>
+  </section>
+
+  <section id="serveis">
+    <h2 class="title">Serveis principals</h2>
+    <p class="subtitle">
+      El centre està orientat a la recuperació funcional, el benestar animal i
+      l’acompanyament dels propietaris durant tot el procés.
+    </p>
+
+    <div class="services">
+      <div class="service">
+        <span>🐶</span>
+        <h3>Rehabilitació física</h3>
+        <p>Sessions específiques per recuperar mobilitat, força i qualitat de vida.</p>
+      </div>
+
+      <div class="service">
+        <span>💧</span>
+        <h3>Hidroteràpia</h3>
+        <p>Tractaments amb aigua per reduir impacte i facilitar la recuperació.</p>
+      </div>
+
+      <div class="service">
+        <span>📱</span>
+        <h3>Seguiment digital</h3>
+        <p>Control online de l’evolució i comunicació amb l’equip professional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacio" class="section-white">
+    <div class="location">
+      <div class="location-box">
+        <h3>Ubicació de l’empresa</h3>
+        <ul>
+          <li><strong>📍 Carrer del Nou, 9 — Terrassa</strong></li>
+          <li>Espais amplis i lluminosos per a sales de rehabilitació i hidroteràpia.</li>
+          <li>Zona propera a serveis veterinaris complementaris.</li>
+          <li>Aparcament pròxim per facilitar l’arribada amb animals.</li>
+          <li>Parades d’autobús properes.</li>
+        </ul>
+      </div>
+
+      <div class="map">
+        <iframe 
+          src="https://www.google.com/maps?q=Carrer%20del%20Nou%209%20Terrassa&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="title">Dimensió i inversió inicial</h2>
+    <p class="subtitle">
+      El projecte contempla una estructura inicial ajustada, con personal especializado,
+      inversión en equipamiento veterinario y una estrategia digital para diferenciarse
+      de una clínica tradicional.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Equipo inicial</h3>
+        <p>Profesionales especializados en rehabilitación veterinaria y atención al cliente.</p>
+      </div>
+
+      <div class="card">
+        <h3>Instalaciones</h3>
+        <p>Salas adaptadas para tratamiento, valoración funcional e hidroterapia.</p>
+      </div>
+
+      <div class="card">
+        <h3>Tecnología</h3>
+        <p>Plataforma digital para seguimiento, comunicación y control de evolución.</p>
+      </div>
+
+      <div class="card">
+        <h3>Marketing</h3>
+        <p>Imagen de marca cercana, moderna y enfocada al bienestar animal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacte" class="contact">
+    <h2>Moltes gràcies!</h2>
+    <p>
+      NIU S.L — Rehabilitació veterinària híbrida, accessible i personalitzada.
+    </p>
+    <a href="mailto:info@niusl.com" class="btn">Contactar</a>
+  </section>
+
+  <footer>
+    <p>© 2026 NIU S.L | Projecte de Grau | Elena Neto Vila</p>
+  </footer>
+
+</body>
+</html>
